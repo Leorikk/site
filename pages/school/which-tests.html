@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Какие анализы сдать, чтобы узнать, на что у меня аллергия? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Какие анализы сдать, чтобы узнать, на что у меня аллергия?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для взрослых</p>
+      <h1>Какие анализы сдать, чтобы узнать, на что у меня аллергия?</h1>
+      <p>«У меня бывает сыпь и иногда закладывает нос. Может, сразу сдать панель на все аллергены?» Я понимаю желание прийти на приём уже с ответом. Но в диагностике нам сначала нужен сам вопрос. Я попрошу вас вспомнить, что именно произошло, где вы были и через сколько появились симптомы. От этого зависит, какие анализы помогут разобраться.</p>
+      <h2>Почему я начинаю с разговора</h2>
+      <p>Представьте две ситуации. У одного человека каждый май чешутся глаза и начинается насморк. У другого дважды появлялись зудящие волдыри вскоре после блюда с креветками. В первом случае мы будем проверять связь с пыльцой растений. Во втором - разбираться с конкретным продуктом, составом блюда и временем реакции. Одна и та же панель для этих людей даст много лишней информации.</p>
+      <p>Чаще всего для проверки предполагаемого аллергена используют кожные пробы или анализ крови на специфические IgE. Это антитела к определённому веществу. Метод я выбираю с учётом вашей истории. Например, некоторые лекарства, в том числе антигистаминные, могут повлиять на кожные пробы. Если вы их принимаете, уточните заранее, нужна ли пауза и на какой срок. Иногда удобнее выбрать анализ крови.</p>
+      <h2>Что означает положительный результат</h2>
+      <p>Допустим, в бланке есть положительный результат на кошку. Для меня следующий вопрос - как вы себя чувствуете рядом с ней? Положительный тест может показать сенсибилизацию, то есть чувствительность иммунной системы к аллергену. Клиническое значение появляется, когда результат согласуется с тем, что происходит при контакте. Большая панель может показать чувствительность к веществам, с которыми вы спокойно контактируете. Если вы регулярно едите продукт без симптомов, скажите об этом врачу, прежде чем менять рацион.</p>
+      <p>Отдельный вопрос - общий IgE. Он не показывает, на какое вещество вы реагируете. При аллергическом рините общий IgE может быть в пределах нормы, хотя анализ на конкретную пыльцу положительный. Для выбора обследования гораздо полезнее понять, в каких обстоятельствах появляются симптомы. Пищевые панели IgG для диагностики пищевой аллергии не используют.</p>
+      <p>К первому приёму достаточно собрать то, что уже есть. Возьмите прошлые результаты, фотографии сыпи и список лекарств. Если реакция повторялась, запишите даты и обстоятельства. Так мы сможем выбрать только те исследования, результаты которых помогут принять решение о лечении или о том, каких контактов стоит избегать.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

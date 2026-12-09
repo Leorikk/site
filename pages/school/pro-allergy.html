@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онлайн-школа «ПРО Аллергию» — Школа пациентов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/patient-school.html">Школа пациентов</a> / <span>Онлайн-школа «ПРО Аллергию»</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">о школе</p>
+      <h1>Онлайн-школа «ПРО Аллергию»</h1>
+      <p>Дорогие друзья!</p>
+      <p>Почему у меня каждую весну заложен нос? Может ли сыпь у ребёнка быть связана с едой? Что делать, если симптомы вернутся в поездке? Одни вопросы появляются, когда вы впервые подозреваете аллергию. Другие возникают, даже если вы живёте с ней давно.</p>
+      <p>Я решила создать эту школу, потому что на приёме мы часто обсуждаем и то, что происходит за его пределами. Родители спрашивают, что сказать учителю перед школьной экскурсией. Взрослые хотят понять, как подготовиться к отпуску, если симптомы застают их врасплох. Мне хочется, чтобы у нас было время спокойно поговорить и об этих повседневных вещах.</p>
+      <p>На онлайн-занятиях я буду объяснять, как врач выясняет причину симптомов, зачем назначает обследования и что полезно вспомнить перед приёмом. На примерах разберём, какие вопросы задать врачу и как вместе с ним составить план на случай, если симптомы повторятся.</p>
+      <p>Я приглашаю взрослых, детей и родителей. Мне особенно важно, чтобы дети тоже могли понять, что с ними происходит, и своими словами рассказать о самочувствии. А если вы сами давно живёте с аллергией или только пытаетесь понять, связаны ли с ней ваши симптомы, я буду рада видеть вас на занятиях.</p>
+      <p>До встречи в школе!</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/patient-school.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

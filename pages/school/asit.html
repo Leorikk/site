@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что такое АСИТ и поможет ли она пережить сезон цветения? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Что такое АСИТ и поможет ли она пережить сезон цветения?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для взрослых</p>
+      <h1>Что такое АСИТ и поможет ли она пережить сезон цветения?</h1>
+      <p>Ещё зима, а вы уже думаете, как пройдёт весна. В прошлом году из-за заложенного носа было трудно спать, на прогулке слезились глаза, а лекарства вы носили с собой каждый день. Если цветение из года в год меняет ваши планы, можно обсудить с аллергологом АСИТ - аллерген-специфическую иммунотерапию.</p>
+      <h2>Что мы хотим получить от лечения</h2>
+      <p>При АСИТ применяют лечебный препарат с конкретным аллергеном. Врач подбирает его и схему приёма. Цель - со временем уменьшить чувствительность к тому, что вызывает симптомы. Если лечение помогает, в сезон может стать легче дышать, реже беспокоит зуд и требуется меньше лекарств для облегчения симптомов. Насколько выраженным будет эффект, оценивают в ходе курса.</p>
+      <p>Перед началом я выясняю, на пыльцу какого растения человек реагирует. Допустим, анализ показывает чувствительность сразу к нескольким растениям, а заметные симптомы возникают только в определённые недели. Мы сопоставляем результаты с календарём цветения и вашим самочувствием. Такой разговор помогает понять, какой аллерген действительно связан с жалобами и есть ли для него подходящий препарат.</p>
+      <h2>Когда начинать и сколько времени займёт курс</h2>
+      <p>Пока сезон цветения ещё впереди, удобно прийти на консультацию и спокойно обсудить варианты. Для некоторых препаратов курс начинают за несколько месяцев до цветения. Точный срок зависит от аллергена, препарата и схемы. Бывают подкожные инъекции в клинике и препараты под язык. Для каждой формы свои правила начала курса и дальнейшего наблюдения. Например, препараты под язык могут вызвать зуд во рту, а после инъекции бывает покраснение в месте укола. До первой дозы стоит уточнить, как действовать при нежелательной реакции.</p>
+      <p>АСИТ рассчитана на несколько лет. Поэтому на приёме я бы обсудила с вами, как часто нужно приезжать, какие реакции возможны и что делать, если пропустили приём. Если бывают кашель со свистом или приступы одышки, об этом важно сказать до начала курса. При неконтролируемой астме АСИТ не начинают, пока не удастся взять симптомы астмы под контроль.</p>
+      <p>Мне важно, чтобы мы заранее договорились, по чему будем судить о результате. Вспомните, сколько недель вас беспокоил насморк в прошлом сезоне, как вы спали и как часто пользовались лекарствами. Эти сведения можно сравнить с тем, как пройдёт следующий сезон. Так у нас будет понятный способ оценить, помогает ли выбранное лечение именно вам.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

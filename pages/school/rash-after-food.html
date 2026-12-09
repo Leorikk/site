@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>После прикорма появилась сыпь. Это пищевая аллергия? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>После прикорма появилась сыпь. Это пищевая аллергия?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для родителей</p>
+      <h1>После прикорма появилась сыпь. Это пищевая аллергия?</h1>
+      <p>Вы дали малышу новый продукт, а потом заметили красные щёки. На следующий день уже страшно снова брать в руки баночку с прикормом. Я понимаю это чувство. На приёме я сначала прошу восстановить события. Что ребёнок ел, где появилась сыпь и сколько времени прошло от еды до реакции?</p>
+      <h2>Какие детали помогают разобраться</h2>
+      <p>Плоское покраснение только вокруг рта, где еда коснулась кожи, иногда бывает местным раздражением. Особенно если кожа в этом месте уже сухая. Если же вскоре после еды появились зудящие приподнятые волдыри на теле, отекли губы или началась рвота, меня больше насторожит пищевая аллергия. При реакциях немедленного типа симптомы обычно возникают в первые минуты или в течение двух часов.</p>
+      <p>Бывают и отсроченные пищевые реакции. Поэтому время - лишь одна часть истории. Если вечером покраснели щёки, я уточню, какой была кожа утром и случалось ли это раньше. Важно, как ребёнок в целом себя чувствовал и были ли другие изменения, например рвота. По одной фотографии или одному совпадению по времени причину установить трудно.</p>
+      <h2>Что можно сделать до приёма</h2>
+      <p>Если ребёнок активен и дышит как обычно, сфотографируйте сыпь и запишите время её появления. Сохраните состав блюда или этикетку. В готовой каше или пюре может быть несколько ингредиентов, и нам пригодится точный список. Если после еды были волдыри по телу, отёк или рвота, обсудите с врачом, как поступить с этим продуктом. При таких симптомах повторную пробу дома для проверки реакции лучше не проводить.</p>
+      <p>На приёме я посмотрю ваши записи и решу, есть ли повод проверить реакцию на конкретный продукт. Если подозреваю быструю аллергическую реакцию, могу предложить кожные пробы или анализ крови на антитела к предполагаемому аллергену. Результат оцениваю вместе с описанием реакции.</p>
+      <p>После одного эпизода часто хочется убрать сразу всё новое. Мне важно сохранить продукты, которые ребёнок ест спокойно, и разобраться именно с тем, что вызвало подозрение. Так мы сможем обсудить и следующий шаг в прикорме.</p>
+      <p>Если после еды ребёнку стало трудно дышать, появился осипший голос, отекает язык или ребёнок резко обмяк, сразу звоните 103 или 112. При повторной рвоте с выраженной бледностью или вялостью тоже нужна срочная медицинская помощь. Тяжёлая реакция может протекать без сыпи.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

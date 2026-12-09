@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нужна ли строгая диета при атопическом дерматите? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Нужна ли строгая диета при атопическом дерматите?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для родителей</p>
+      <h1>Нужна ли строгая диета при атопическом дерматите?</h1>
+      <p>Ребёнок вечером снова расчёсывает кожу, а вы перебираете в памяти всё, что он съел за день. Сначала под подозрением молоко, потом яйцо, потом что-нибудь ещё. Понимаю, почему хочется убрать продукт и посмотреть, станет ли лучше. На приёме я прежде всего уточню, как давно ребёнка беспокоит зуд, где появляются высыпания и что помогает коже в обычные дни.</p>
+      <h2>Почему я начинаю с ухода за кожей</h2>
+      <p>При атопическом дерматите кожа легче теряет влагу, сохнет и воспаляется. Зуд может усиливаться от перегрева, пота или трения одежды. У ребёнка бывают спокойные дни и обострения, даже если питание остаётся прежним. Поэтому важно обсудить уход. Увлажняющие средства помогают поддерживать защитный слой кожи, а при обострении врач может подобрать местное противовоспалительное лечение.</p>
+      <p>Мне полезно знать, как вы наносите средство дома, как часто получается это делать и где возникают трудности. Например, ребёнок может спокойно переносить один крем и жаловаться на жжение после другого. Если уход сложно выполнять каждый день, скажите об этом на приёме. Тогда мы сможем подобрать то, чем вы реально сможете пользоваться. Мне важно, чтобы у вас был понятный план на каждый день и на случай обострения. Тогда вечером, когда ребёнок устал и чешется, вы уже знаете, какие средства использовать.</p>
+      <h2>Когда я проверяю связь с едой</h2>
+      <p>Пищевая аллергия и дерматит иногда встречаются у одного ребёнка. Если после одного и того же продукта вскоре появляются волдыри, отёк или рвота, расскажите об этом отдельно. Врач может обсудить обследование и при упорном дерматите, если правильно подобранный уход и лечение пока не помогают. В обоих случаях важно рассмотреть конкретный продукт и обстоятельства реакции.</p>
+      <p>Положительный анализ сам по себе ещё не говорит, что продукт вызывает симптомы. Если ребёнок регулярно ест его и вы не замечаете реакции, это важная информация для врача. Мне хочется, чтобы рацион оставался разнообразным. Когда временное исключение действительно нужно для диагностики, заранее договариваемся о сроке и о том, как безопасно оценим результат.</p>
+      <p>К приёму подготовьте фотографии кожи в спокойные дни и во время обострения. Возьмите названия кремов и лекарств, которые уже пробовали. Так мне будет проще понять, с чего начать, чтобы ребёнок меньше чесался и лучше спал.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

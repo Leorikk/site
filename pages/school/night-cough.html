@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ребёнок кашляет ночью и после бега. Может ли это быть астмой? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Ребёнок кашляет ночью и после бега. Может ли это быть астмой?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для родителей</p>
+      <h1>Ребёнок кашляет ночью и после бега. Может ли это быть астмой?</h1>
+      <p>Днём ребёнок выглядит здоровым. На площадке пробежал пару кругов, остановился и долго кашлял. Ночью снова проснулся от кашля. В такой ситуации я спрошу, как часто это повторяется и бывает ли так, когда ребёнок не простужен. Кашель после бега или ночью может встречаться при астме. Чтобы понять причину, мне важно знать, как ребёнок дышит во время эпизода и между ними.</p>
+      <h2>На какие симптомы я смотрю вместе с кашлем</h2>
+      <p>Есть ли свист при выдохе, одышка или жалоба, что в груди тесно? Младший ребёнок может просто остановиться посреди игры и попроситься на руки. Школьник скажет, что ему трудно добежать до конца на физкультуре. Такие детали особенно полезны, если приступы повторяются в похожих обстоятельствах, например на холодном воздухе, после смеха или активной игры.</p>
+      <p>Я также уточню, была ли недавно простуда, как долго держится кашель и сухой он или влажный. Кашель после инфекции может сохраняться какое-то время. Повторяющийся ночной кашель, приступы со свистом и одышка при нагрузке заслуживают очной оценки. Если у ребёнка есть аллергический насморк, атопический дерматит или у близких родственников есть астма, расскажите об этом врачу.</p>
+      <h2>Как подготовиться к консультации</h2>
+      <p>Отметьте несколько эпизодов в телефоне. Запишите, что было перед кашлем, сколько он длился, пришлось ли прекратить игру и как быстро ребёнок восстановился. Спросите его, что именно он почувствовал и мешало ли ему дышать. Если удалось безопасно снять короткое видео со звуком, покажите его на приёме. Между эпизодами ребёнок может дышать спокойно, и запись поможет понять, что вы наблюдали.</p>
+      <p>У детей, которые могут выполнить дыхательные команды, врач может назначить спирометрию. Это исследование показывает, как воздух проходит по дыхательным путям при выдохе. Иногда показатели сравнивают до и после лекарства, расширяющего бронхи. У малышей, которые ещё не могут выполнить пробу, особенно важны история эпизодов, осмотр и наблюдение. Даже если на приёме дыхание спокойное, рассказ о повторяющихся эпизодах важен. Иногда исследование нужно повторить в период симптомов, потому что показатели дыхания могут меняться.</p>
+      <p>Если ребёнку тяжело дышать в покое, из-за одышки ему трудно говорить или у него синеют губы, звоните 103 или 112. При повторяющихся ночных приступах или кашле, который мешает бегать и играть, запишитесь на очный приём.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

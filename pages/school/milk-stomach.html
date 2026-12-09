@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>После молока болит живот. Это аллергия или непереносимость лактозы? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>После молока болит живот. Это аллергия или непереносимость лактозы?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для родителей</p>
+      <h1>После молока болит живот. Это аллергия или непереносимость лактозы?</h1>
+      <p>Ребёнок выпил молоко, а через некоторое время пожаловался на боль в животе. В магазине есть безлактозное молоко, и кажется, что достаточно просто заменить упаковку. На приёме я прежде всего уточню, сколько ребёнку лет, что именно он ел или пил и повторяются ли жалобы. Слова «реакция на молоко» могут описывать совсем разные ситуации.</p>
+      <h2>Чем отличаются две реакции</h2>
+      <p>Лактоза - это молочный сахар. Для её переваривания нужен фермент лактаза. Когда его не хватает, после молочных продуктов могут появляться вздутие, газы, боль в животе и жидкий стул. Иногда это случается временно после кишечной инфекции. Бывает, что школьник плохо переносит стакан молока, а после небольшой порции кисломолочного продукта чувствует себя хорошо. Для врача такая разница имеет значение.</p>
+      <p>При аллергии иммунная система реагирует на белки молока. Быстрая реакция иногда проявляется волдырями, отёком губ или рвотой. Есть и отсроченные формы, при которых преобладают жалобы со стороны пищеварения. У малыша с коликами или срыгиваниями я смотрю на всю картину, в том числе на то, как он ест и прибавляет в весе. Такие жалобы бывают у младенцев по разным причинам.</p>
+      <h2>Что важно знать о замене молока</h2>
+      <p>Безлактозное коровье молоко по-прежнему содержит молочные белки. Оно может подойти при непереносимости лактозы, но при аллергии на белок коровьего молока такая замена не решит проблему. Если жалобы появились у малыша на смеси, возьмите на приём упаковку или фото состава. Подходящую смесь врач подбирает по возрасту, симптомам и предполагаемой причине.</p>
+      <p>Мне помогают простые записи за несколько дней. Какой продукт ребёнок получил, в каком количестве, через сколько заболел живот и что ещё изменилось? Отмечайте и продукты, которые он переносит спокойно. Если малыш плохо ест, мало прибавляет в весе или вы заметили кровь в стуле, обратитесь к педиатру и сообщите об этом отдельно.</p>
+      <p>Если для уточнения диагноза понадобится временно убрать продукт, на приёме мы обсудим, чем его заменить и когда оценить результат. Мне важно, чтобы у ребёнка оставалось полноценное питание. Как проверять переносимость дальше, решаем с учётом того, какой была реакция. Если на другой смеси стало лучше, это полезное наблюдение. Само по себе оно не подтверждает аллергию. На приёме мы разберём, что именно поменялось и как долго сохранялось улучшение.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

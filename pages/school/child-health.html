@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Школа про детское здоровье — Школа пациентов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/patient-school.html">Школа пациентов</a> / <span>Школа про детское здоровье</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">о школе</p>
+      <h1>Школа про детское здоровье</h1>
+      <p>Осознанные родители должны понимать, что происходит с организмом ребенка во время роста и взросления</p>
+      <p>Болезненные симптомы — это не всегда болезнь!</p>
+      <p>Есть в организме ребенка процессы, которые визуально схожи с началом заболевания, но может не являться болезнью.</p>
+      <p>Родителям нужно различить естественные процессы становления иммунитета у ребенка не пугаться и не залечивать у врачей.</p>
+      <p>Но и не пропустить начало заболеваний, во избежание осложнений.</p>
+      <p>В наше время невероятный поток информации и в интернете, и в СМИ.</p>
+      <p>А еще всегда есть опытные родственники и друзья, которые знаю, как надо, как десятки лет назад их лечили родители. Или фармацевты в аптеках, которые дают советы по лечению.</p>
+      <p>Большинство этих людей не имеют ни медицинского образования, ни практического опыта.</p>
+      <p>Главная идея школы – это курс онлайн лекций в живом онлайн общении родителей с практикующими, высококвалифицированными врачами узких специальностей.</p>
+      <p>Родителям разъяснят и дадут шпаргалки, в каких ситуациях и когда с недомоганиями можно справиться самим, что есть нормальный процесс в силу возраста ребенка.</p>
+      <p>А где та граница, когда медлить с обращением к врачу не стоит тянуть и требуется уже помощь специалиста.</p>
+      <p>Курс будет очень полезен как молодым родителям, так и опытным. Ведь медицина не стоит на месте, и мы хотим об этом рассказать.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/patient-school.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

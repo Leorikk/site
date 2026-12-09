@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как отличить аллергию от простуды, если каждую весну закладывает нос? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Как отличить аллергию от простуды, если каждую весну закладывает нос?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для взрослых</p>
+      <h1>Как отличить аллергию от простуды, если каждую весну закладывает нос?</h1>
+      <p>Утром вы просыпаетесь с заложенным носом. Выходите на улицу, начинаете чихать, а к вечеру ещё и чешутся глаза. Первая мысль - опять простуда. Но если вспомнить, что в прошлом году всё началось примерно в те же недели, возникает другой вопрос. Может быть, дело в цветении? Весной можно и простудиться, и столкнуться с аллергией. Чтобы понять причину, я смотрю, как начались симптомы и что с ними происходит дальше.</p>
+      <h2>На что я обращаю внимание?</h2>
+      <p>Для аллергического насморка характерны приступы чихания, зуд в носу, прозрачные выделения. Часто одновременно чешутся и слезятся глаза. При реакции на пыльцу симптомы могут усиливаться на улице и продолжаться, пока пылит растение. Особенно полезная подсказка - похожая история в один и тот же сезон несколько лет подряд.</p>
+      <p>При вирусной инфекции чаще болит горло, появляется недомогание, иногда поднимается температура. Простуда обычно постепенно проходит. Насморк без температуры тоже бывает при ОРВИ, а прозрачные выделения встречаются в обоих случаях. Поэтому я бы не пыталась поставить диагноз только по градуснику или по тому, как выглядит насморк.</p>
+      <p>Когда заложенность держится круглый год, на приёме я уточняю, где вы чувствуете себя хуже. Например, симптомы появляются в доме, где есть животное, или усиливаются при уборке. Причиной может быть реакция на бытовые аллергены. Бывает и насморк другой природы, поэтому при длительной заложенности врачу важно оценить и состояние носа.</p>
+      <h2>Что записать перед приёмом</h2>
+      <p>Попробуйте на несколько дней завести заметку в телефоне. Укажите, когда начался насморк, что меняется дома и на улице, есть ли зуд в глазах, боль в горле или температура. Вспомните, было ли такое в прошлом году. Отдельно запишите, что уже пробовали и стало ли легче. Если ночью просыпаетесь из-за заложенности или днём трудно сосредоточиться, расскажите и об этом. Если на несколько дней уезжали и самочувствие менялось, это тоже стоит отметить. Так врачу будет проще понять, где искать возможную причину.</p>
+      <p>Если симптомы повторяются каждую весну, долго не проходят или мешают спать, это повод записаться к врачу. На приёме мы сможем сопоставить ваши наблюдения и решить, нужны ли пробы или анализ крови на конкретные аллергены. Когда мы понимаем причину насморка, проще заранее подготовиться к следующему сезону.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>

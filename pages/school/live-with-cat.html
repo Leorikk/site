@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Можно ли жить с кошкой, если я подозреваю аллергию? — Статьи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages/school/article.css">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <div id="headerbar"></div>
+  <div id="appointment-modal-container"></div>
+  <main class="section-container">
+    <div class="breadcrumb-row">
+      <a href="index.html">Главная</a> / <a href="pages/educational-projects.html">Образовательные проекты</a> / <a href="pages/articles.html">Статьи</a> / <span>Можно ли жить с кошкой, если я подозреваю аллергию?</span>
+    </div>
+    <div class="ruler-wrap"><div class="horizon-line" aria-hidden="true"></div></div>
+    <article class="article">
+      <p class="kicker">для взрослых</p>
+      <h1>Можно ли жить с кошкой, если я подозреваю аллергию?</h1>
+      <p>«Я чихаю рядом с кошкой. Неужели придётся с ней расстаться?» Понимаю, почему это первое, о чём хочется спросить. Когда питомец давно живёт в семье, мысль о том, чтобы найти ему другой дом, даётся тяжело. Поэтому я начинаю с двух вопросов. Связаны ли симптомы именно с кошкой? И как они отражаются на дыхании и повседневной жизни?</p>
+      <h2>Как проверить связь с кошкой</h2>
+      <p>Вспомните, в каких ситуациях чешется нос, слезятся глаза или начинается кашель. Сразу после того, как погладили питомца? В гостях, где есть кошка? Даже в комнате, куда она редко заходит? Аллергенные белки есть в слюне и на коже кошки. Их частицы могут распространяться по дому и оседать на мебели. Короткая шерсть или её отсутствие не гарантируют, что симптомов не будет.</p>
+      <p>Если дома плохо, а вдали от него легче, для меня это важная деталь. Но дома могут быть и другие причины насморка, например клещи домашней пыли. По вашей истории я решаю, нужно ли проверять реакцию на кошку с помощью кожной пробы или анализа крови. Результат полезно сопоставить с тем, что действительно происходит рядом с питомцем.</p>
+      <h2>Что можно обсудить, если аллергия подтвердилась</h2>
+      <p>Если вы хотите оставить кошку дома, начните разговор с того, какие изменения для вас реальны. Например, можно закрывать дверь в спальню и убирать пыль с поверхностей. Очиститель воздуха с HEPA-фильтром может помочь уменьшить количество частиц аллергена в воздухе. Даже если кошка остаётся в одной комнате, аллергены всё равно могут переноситься по дому. Поэтому важно наблюдать, становится ли вам легче.</p>
+      <p>Отдельно мне важно знать, просыпаетесь ли вы ночью от кашля, бывает ли свист при дыхании, сдавление в груди или одышка. При таких симптомах стоит обратиться к врачу и проверить дыхание. Если контакт с кошкой ухудшает течение астмы, а лечение и изменения дома не помогают удерживать её под контролем, с врачом нужно обсудить более строгое ограничение контакта. Иногда это значит найти питомцу другой дом.</p>
+      <p>Если вы пока только подозреваете аллергию, запишите несколько эпизодов и принесите эти наблюдения на приём. Когда мы поймём причину и выраженность симптомов, будет проще принять решение, с которым вы сможете жить. Если кошки у вас пока нет, обсудите симптомы до того, как брать её домой. По короткой встрече с животным трудно предсказать, каким будет самочувствие при ежедневном контакте.</p>
+      <p class="sign">Врач-аллерголог-иммунолог, педиатр Владислава Витальевна Деркач</p>
+      <p class="back-row"><a class="back" href="pages/articles.html">Назад</a></p>
+    </article>
+  </main>
+  <div id="footer"></div>
+<script>
+  Promise.all([
+    fetch('headerbar.html').then(function (r) { return r.text(); }),
+    fetch('appointment-modal.html').then(function (r) { return r.text(); })
+  ]).then(function (parts) {
+    document.getElementById('headerbar').innerHTML = parts[0];
+    document.getElementById('appointment-modal-container').innerHTML = parts[1];
+  });
+  fetch('footer.html').then(function (r) { return r.text(); }).then(function (d) {
+    document.getElementById('footer').innerHTML = d;
+  });
+  document.addEventListener('click', function (e) {
+    var popup = document.getElementById('appointmentPopup');
+    if (!popup) return;
+    if (e.target.closest('[data-appointment-open]')) {
+      e.preventDefault();
+      popup.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else if (e.target.closest('[data-appointment-close]')) {
+      popup.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+  <script src="a11y.js" defer></script>
+  <script src="appointment.js" defer></script>
+  <script src="chat.js?v=8" defer></script>
+</body>
+</html>
